@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday</title>
+<meta name="claude:search" content="A birthday greeting page. Swipe a calendar icon to reveal a framed photo with a Happy Birthday message. A simple digital birthday card.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 35%,#4a1d6b,#1b0b33 55%,#07030f);color:#fdf1d6;font-family:'Playfair Display',Georgia,serif;text-align:center;user-select:none}
+.view{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:20px;transition:opacity .7s .15s,transform .7s .15s cubic-bezier(.2,1.3,.4,1),visibility 0s .15s}
+#two{opacity:0;visibility:hidden;transform:scale(.6)}
+body.open #one{opacity:0;visibility:hidden;transition:opacity .5s .2s,visibility 0s .7s}
+body.open #two{opacity:1;visibility:visible;transform:none}
+#cal{position:relative;width:min(84vw,340px,50vh);aspect-ratio:11/10;margin-top:18px;padding:22px 12px 14px;border:0;border-radius:4px 4px 10px 10px;background:#f6f0df;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:grab;touch-action:none;font-family:system-ui,sans-serif;box-shadow:0 4px 0 #d9d1bb,0 26px 45px rgba(0,0,0,.6)}
+#cal::before{content:"";position:absolute;left:8px;right:8px;top:-18px;height:34px;background:radial-gradient(ellipse 4px 16px at 50% 50%,transparent 55%,#1b1b1b 60% 98%,transparent) 0 0/6.25% 100% repeat-x}
+#cal span{font-size:clamp(30px,10vw,44px);line-height:1.1;letter-spacing:1px}
+#cal b{font-size:clamp(90px,31vw,130px);font-weight:800;line-height:.9;color:#e8140c}
+#cal em{font-style:normal;font-weight:800;font-size:clamp(17px,5.4vw,23px);width:62%;padding-bottom:5px;border-bottom:2px solid #e8140c}
+#cal small{font-size:clamp(17px,5.4vw,23px)}
+#one{touch-action:none;cursor:grab}
+#hint{font-size:22px;letter-spacing:3px;color:#f5cf6b}
+.arrow{font:52px/1 system-ui,sans-serif;animation:p 1.3s infinite}
+@keyframes p{50%{opacity:.4;transform:translateX(24px)}}
+.frame{width:min(90vw,420px,50vh);aspect-ratio:3/4;padding:16px;background:linear-gradient(135deg,#3a3a3d,#0b0b0c 30%,#141416 70%,#2c2c2f);border-radius:3px;box-shadow:inset 0 0 0 1px #555,0 0 0 1px #6b6670,0 24px 50px rgba(0,0,0,.7)}
+.mat{width:100%;height:100%;background:#fff;padding:3px;display:flex;align-items:center;justify-content:center;color:#77809a;box-shadow:0 0 6px rgba(0,0,0,.8)}
+.mat img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0;color:#ffe29a;font:400 clamp(46px,14vw,68px)/1.2 'Great Vibes',cursive;text-shadow:0 0 22px rgba(245,207,107,.8)}
+i.s{position:fixed;border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px rgba(255,220,140,.6);animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.1;transform:scale(.4)}}
+i.f{position:fixed;top:-20px;width:9px;height:14px;z-index:2;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+body{background:linear-gradient(135deg,#8b8db8,#a9a4c6 55%,#cdc3d6);color:#fff}
+body::before{content:"";position:fixed;width:120vmax;height:120vmax;left:-70vmax;top:-45vmax;border-radius:50%;background:#7f81ad;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+body::after{content:"";position:fixed;width:42vmin;height:42vmin;right:-12vmin;bottom:-10vmin;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe3ee,#c9a3c4)}
+.bl{position:fixed;width:min(17vw,80px);aspect-ratio:4/5;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff,#d7d5ea 18%,var(--c) 70%);animation:fl 3.2s ease-in-out infinite alternate}
+.bl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:80px;background:rgba(255,255,255,.7)}
+@keyframes fl{to{transform:translateY(-16px) rotate(4deg)}}
+i.s{width:7px!important;height:28px!important;border-radius:6px;background:linear-gradient(#ffd9cf,#f3a7b5);box-shadow:none;animation:none;opacity:.85}
+h1{font:800 clamp(30px,9vw,46px)/1.15 system-ui,sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 4px 14px rgba(50,45,90,.4)}
+h1.cur{font:400 clamp(46px,13vw,64px)/1.15 "Great Vibes",cursive;letter-spacing:0}
+#hint{color:#fff}
+#two{gap:14px;cursor:pointer}
+.tap{font:18px system-ui,sans-serif;opacity:.85;animation:fl 1.2s ease-in-out infinite alternate}
+#three{opacity:0;visibility:hidden;transform:scale(.7)}
+body.open.env #two{opacity:0;visibility:hidden;transform:scale(1.1)}
+body.env #three{opacity:1;visibility:visible;transform:none}
+#env{width:min(94vw,420px);padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 18px 24px rgba(40,35,75,.45));animation:fl 1.8s ease-in-out infinite alternate}
+#env svg{display:block;width:100%}
+#hint{width:min(88vw,360px);font-size:clamp(52px,17vw,70px);letter-spacing:5px;white-space:nowrap;opacity:1}
+.arrow{height:26px}
+#env{transition:opacity .5s .5s,transform .5s}
+body.read #env{opacity:0;pointer-events:none;animation:none;transform:translateY(60px) scale(.9)}
+#letter{position:absolute;visibility:hidden;width:min(92vw,420px);min-height:min(78vh,600px);max-height:94vh;overflow:auto;padding:92px 22px 118px;border-radius:6px;background:repeating-linear-gradient(transparent 0 33px,#c4c4cf 33px 34px) 0 24px local,#fff;color:#22223a;text-align:left;font:600 22px/34px "Dancing Script",cursive;box-shadow:0 22px 45px rgba(40,35,75,.45);user-select:text}
+#letter p{margin:0;opacity:0;transition:opacity .9s 1.2s}
+body.read #letter{visibility:visible;animation:pull 1.4s cubic-bezier(.3,.8,.3,1) both}
+body.read #letter p{opacity:1}
+@keyframes pull{0%{opacity:0;transform:translate(16vw,30px) scale(.3,.22) rotate(11deg)}20%{opacity:1}55%{transform:translate(4vw,-60px) scale(.55) rotate(5deg)}100%{opacity:1;transform:none}}
+.deco{position:absolute;fill:none;stroke:#22223a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.deco.top{top:8px;right:8px;width:96px}
+.deco.bot{left:8px;bottom:8px;width:170px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}i.f{display:none}}
+#cal,#hint{font-family:"Great Vibes",cursive}
+#cal span{font-size:clamp(40px,13vw,58px)}
+#cal b,#cal em,#cal small{font-weight:400}
+#cal em,#cal small{font-size:clamp(26px,8vw,34px)}
+#hint{font-size:38px;letter-spacing:0}
+.arrow{display:block;width:100%;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrow path{vector-effect:non-scaling-stroke}
+#cal{font-family:"Playfair Display",Georgia,serif}
+#cal span{font-size:clamp(28px,9vw,40px);letter-spacing:3px}
+#cal b{font-weight:900}
+#cal em,#cal small{font-weight:700;font-size:clamp(17px,5.4vw,23px)}
+#hint{width:min(86vw,380px);font-size:clamp(52px,17vw,72px);white-space:nowrap;opacity:1}
+#hint .arrow{width:100%;height:24px;stroke-width:3}
+</style>
+</head>
+<body>
+<div class="bl" style="--c:#6f6896;left:3%;top:4%"></div><div class="bl" style="--c:#b9b6d4;right:5%;top:8%;animation-delay:-1.5s"></div><div class="bl" style="--c:#d9a9c2;left:6%;bottom:6%;animation-delay:-2.4s"></div>
+<div class="view" id="one">
+  <button id="cal" aria-label="26/12, swipe right to open"><span>DECEMBER</span><b>26</b><em>SATURDAY</em><small>2026</small></button>
+  <div id="hint"><div>Swipe right</div><svg class="arrow" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M1 8H98M88 2L98 8L88 14"/></svg></div>
+</div>
+<div class="view" id="two">
+  <div class="frame"><div class="mat"><img src="photo.jpg" alt="Birthday photo" onerror="this.parentNode.textContent='Ekhane pic boshbe'"></div></div>
+  <h1 class="cur">Happy Birthday<br>Bruh</h1>
+</div>
+<div class="view" id="three">
+  <button id="env" aria-label="Open the letter"><svg viewBox="0 0 320 300">
+<g transform="rotate(11 205 150)"><path d="M122 40L268 40L310 70V230L268 262H122Z" fill="#fff"/><path d="M268 40V262" stroke="#dcdbe4" fill="none"/></g>
+<g transform="rotate(-6 100 155)"><rect x="22" y="30" width="156" height="240" rx="3" fill="#6f95bd"/>
+<g fill="#141414" text-anchor="middle"><g font-family="Playfair Display,Georgia,serif" font-size="19" font-weight="700"><text x="100" y="80">HAPPY</text><text x="100" y="104">BIRTHDAY</text></g><text x="100" y="142" font-family="Great Vibes,cursive" font-size="40">Bruh</text></g>
+<rect x="20" y="186" width="160" height="17" fill="#c4e0f7"/>
+<g fill="#cfe7fb" stroke="#9fc3e6" stroke-width="1.5" stroke-linejoin="round"><path d="M92 196L80 248L92 240L100 250L104 198Z"/><path d="M102 197L128 238L130 224L142 226L110 193Z"/><path d="M98 193C70 160 40 170 48 190C55 208 82 200 98 196Z"/><path d="M102 193C128 158 162 164 154 186C148 204 120 200 102 196Z"/><rect x="91" y="185" width="18" height="18" rx="7"/></g></g></svg></button>
+  <div id="letter"><svg class="deco top" viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="30" cy="34" rx="17" ry="21"/><ellipse cx="66" cy="24" rx="16" ry="20"/><ellipse cx="62" cy="56" rx="14" ry="17"/><path d="M30 55q-6 14 6 30M66 44q18 14 8 40M62 73q-8 8-2 15M22 27q2-6 7-8M58 17q2-6 7-7"/></svg><svg class="deco bot" viewBox="0 0 180 110" aria-hidden="true"><path d="M8 106V76q0-6 6-6h72q6 0 6 6v30zM20 70V46q0-5 5-5h50q5 0 5 5v24M8 84q10 10 21 0t21 0t21 0t21 0M20 53q10 9 20 0t20 0t20 0M32 41V26M50 41V22M68 41V26M32 20q-4-6 0-10q4 4 0 10M50 16q-4-6 0-10q4 4 0 10M68 20q-4-6 0-10q4 4 0 10M98 106V76h40v30zM95 68h46v8H95zM118 68v38M118 68q-16-18-18-6q2 8 18 6q16-18 18-6q-2 8-18 6M144 106V84h30v22zM159 84v22M159 84q-12-14-13-4q2 6 13 4q12-14 13-4q-2 6-13 4M4 107h172"/></svg><p>Many happy returns of the day, bruh! We've shared countless adventures, endless wanderings, chudnamis and our fair share of mischief together. Here's to many more unforgettable escapades. Make your way to Dhaka soon, we've got plenty of unfinished business and chaos to get into. Until then, wishing you success, happiness and the very best in everything ahead&#129309;</p></div>
+</div>
+<script>
+var cal=document.getElementById('cal'),sx=0,sy=0,down=false;
+function open_(){if(document.body.classList.contains('open'))return;document.body.classList.add('open');var c=['#ffd166','#ff6b9d','#c77dff','#8ecae6','#fff'];for(var i=0;i<110;i++){var p=document.createElement('i');p.className='f';p.style.cssText='left:'+Math.random()*100+'vw;background:'+c[i%5]+';--x:'+(Math.random()*120-60)+'px;animation-duration:'+(2.5+Math.random()*2.5)+'s;animation-delay:'+Math.random()*1.2+'s';p.onanimationend=function(){this.remove()};document.body.appendChild(p)}}
+for(var i=0;i<16;i++){var d=document.createElement('i'),z=8;d.className='s';d.style.cssText='left:'+Math.random()*100+'vw;top:'+Math.random()*100+'vh;width:'+z+'px;height:'+z+'px;transform:rotate('+Math.random()*180+'deg)';document.body.appendChild(d)}
+function back(){down=false;cal.style.transition='transform .3s';cal.style.transform=''}
+var one=document.getElementById('one');
+one.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sy=e.clientY;cal.style.transition='none';one.setPointerCapture(e.pointerId)});
+one.addEventListener('pointermove',function(e){if(!down)return;var dx=Math.max(0,e.clientX-sx);cal.style.transform='translateX('+dx+'px) rotate('+dx/15+'deg)'});
+one.addEventListener('pointerup',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(dx>60&&dx>Math.abs(dy)){down=false;cal.style.transition='transform .6s ease-in';cal.style.transform='translateX(120vw) rotate(35deg)';open_()}else back()});
+one.addEventListener('pointercancel',back);
+cal.addEventListener('click',function(e){if(e.detail===0)open_()});
+document.getElementById('two').addEventListener('click',function(){document.body.classList.add('env')});
+document.getElementById('env').addEventListener('click',function(){document.body.classList.add('read')});
+</script>
+</body>
+</html>
